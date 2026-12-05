@@ -48,7 +48,6 @@ def test_db_url(session_type: SESSION_TYPE):
         return "sqlite://"
 
 
-@pytest.mark.asyncio
 @pytest_asyncio.fixture(scope="function")
 async def session_factory(session_type: SESSION_TYPE, test_db_url: str):
     if session_type == "async":
